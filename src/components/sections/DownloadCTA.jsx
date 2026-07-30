@@ -184,10 +184,10 @@ export default function DownloadCTA({ onUnlock }) {
       </div>
 
       {/* Headline */}
-      <div ref={observingRef} className="relative mb-12 overflow-visible" style={{ paddingBottom: '0.15em' }}>
+      <div ref={observingRef} className="relative mb-12 overflow-visible" style={{ paddingBottom: '0.3em' }}>
         <h2
           className="font-condensed font-semibold tracking-tight"
-          style={{ fontSize: 'clamp(40px, 6vw, 80px)', lineHeight: 1.1 }}
+          style={{ fontSize: 'clamp(40px, 6vw, 80px)', lineHeight: 1.2 }}
         >
           <m.span
             className="text-charcoal"
@@ -199,7 +199,7 @@ export default function DownloadCTA({ onUnlock }) {
             Start
           </m.span>
           {' '}
-          <span className="italic gold-shimmer">
+          <span className="italic gold-shimmer" style={{ paddingBottom: '0.35em' }}>
             {TYPEWRITER_CHARS.map((char, i) => (
               <m.span
                 key={i}

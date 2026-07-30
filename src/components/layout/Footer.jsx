@@ -27,7 +27,7 @@ const socials = [
 
 export default function Footer() {
   return (
-    <footer className="bg-charcoal pt-16 pb-10 px-[8vw]">
+    <footer className="bg-black pt-16 pb-10 px-[8vw]">
       <div className="max-w-5xl mx-auto">
 
         <div className="flex flex-col lg:flex-row gap-12 pb-12 border-b border-white/10">

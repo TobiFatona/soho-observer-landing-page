@@ -565,6 +565,7 @@ export default function Hero() {
   const eyeOpacity = useTransform(scrollYProgress, [0, 0.2, 0.42], [1, 1, 0])
   const eyeScale = useTransform(scrollYProgress, [0, 0.42], [1, 0.9])
   const eyeVisibility = useTransform(scrollYProgress, (v) => (v >= 0.42 ? 'hidden' : 'visible'))
+  const textOpacity = useTransform(scrollYProgress, [0, 0.18], [1, 0])
 
   useEffect(() => {
     let rafId
@@ -633,7 +634,7 @@ export default function Hero() {
       </m.div>
 
       {/* ── Desktop foreground: words flank the eye ── */}
-      <div className="hidden lg:block absolute inset-0 z-20 pointer-events-none">
+      <m.div className="hidden lg:block absolute inset-0 z-20 pointer-events-none" style={{ opacity: textOpacity }}>
         <m.h1
           {...fadeUp(1.25)}
           className="absolute font-condensed font-semibold tracking-tight leading-[0.9]"
@@ -697,10 +698,10 @@ export default function Hero() {
             <AppStoreBadge />
           </m.div>
         </div>
-      </div>
+      </m.div>
 
       {/* ── Mobile foreground: mirrors desktop — H1 top-left, H2 bottom-right, CTAs bottom-centre ── */}
-      <div className="lg:hidden absolute inset-0 z-20 pointer-events-none">
+      <m.div className="lg:hidden absolute inset-0 z-20 pointer-events-none" style={{ opacity: textOpacity }}>
 
         {/* H1 — top-left, above the eye */}
         <m.h1
@@ -750,7 +751,7 @@ export default function Hero() {
           </m.div>
         </div>
 
-      </div>
+      </m.div>
 
     </section>
   )

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <defs>
+    <style><![CDATA[
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+    ]]></style>
+    <radialGradient id="bg-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C4A96E" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#C4A96E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Parchment background -->
+  <rect width="800" height="800" fill="#F5F2EF"/>
+
+  <!-- Soft gold glow behind eye -->
+  <ellipse cx="400" cy="400" rx="300" ry="240" fill="url(#bg-glow)"/>
+
+  <!--
+    Eye icon centred at (400, 400).
+    Nested SVG: x=240, y=304, w=320, h=192.
+    viewBox scale = 8. Iris at vb(18,10) → page(240+(18+2)*8, 304+(10+2)*8) = (400, 400).
+  -->
+  <svg x="240" y="304" width="320" height="192" viewBox="-2 -2 40 24" overflow="visible">
+    <path
+      d="M1 10 C6 2, 13 0, 18 0 C23 0, 30 2, 35 10 C30 18, 23 20, 18 20 C13 20, 6 18, 1 10Z"
+      stroke="#C4A96E" stroke-width="0.3" fill="none" stroke-linejoin="round"
+    />
+    <circle cx="18" cy="10" r="6.5" fill="#C4A96E"/>
+    <circle cx="18" cy="10" r="2.6" fill="white"/>
+  </svg>
+
+  <!-- Sparkle — top right, within circle crop boundary -->
+  <g transform="translate(608, 228)" opacity="0.65">
+    <line x1="0" y1="-14" x2="0" y2="14" stroke="#C4A96E" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="-14" y1="0" x2="14" y2="0" stroke="#C4A96E" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="-8" y1="-8" x2="8" y2="8" stroke="#C4A96E" stroke-width="0.8" stroke-linecap="round" opacity="0.7"/>
+    <line x1="8" y1="-8" x2="-8" y2="8" stroke="#C4A96E" stroke-width="0.8" stroke-linecap="round" opacity="0.7"/>
+  </g>
+  <g transform="translate(642, 196)" opacity="0.35">
+    <line x1="0" y1="-7" x2="0" y2="7" stroke="#C4A96E" stroke-width="1.2" stroke-linecap="round"/>
+    <line x1="-7" y1="0" x2="7" y2="0" stroke="#C4A96E" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Sparkle — bottom left, within circle crop boundary -->
+  <g transform="translate(192, 572)" opacity="0.55">
+    <line x1="0" y1="-12" x2="0" y2="12" stroke="#C4A96E" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="-12" y1="0" x2="12" y2="0" stroke="#C4A96E" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="-7" y1="-7" x2="7" y2="7" stroke="#C4A96E" stroke-width="0.8" stroke-linecap="round" opacity="0.7"/>
+    <line x1="7" y1="-7" x2="-7" y2="7" stroke="#C4A96E" stroke-width="0.8" stroke-linecap="round" opacity="0.7"/>
+  </g>
+  <g transform="translate(160, 600)" opacity="0.3">
+    <line x1="0" y1="-6" x2="0" y2="6" stroke="#C4A96E" stroke-width="1.2" stroke-linecap="round"/>
+    <line x1="-6" y1="0" x2="6" y2="0" stroke="#C4A96E" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+</svg>
