@@ -191,11 +191,29 @@
 .hero-phone-stage {
   position: absolute;
   z-index: 1;
-  top: -5.32vh;
-  left: 4.78vw;
-  width: min(49.05vw, 820px);
+  top: 14.2vh;
+  left: 11.1vw;
+  width: min(35.3vw, 590px);
   aspect-ratio: 2 / 3;
   pointer-events: none;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 65%,
+    rgba(0, 0, 0, 0.96) 69%,
+    rgba(0, 0, 0, 0.72) 75%,
+    rgba(0, 0, 0, 0.34) 81%,
+    transparent 88%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 65%,
+    rgba(0, 0, 0, 0.96) 69%,
+    rgba(0, 0, 0, 0.72) 75%,
+    rgba(0, 0, 0, 0.34) 81%,
+    transparent 88%
+  );
 }
 
 .hero-phone-art {
@@ -204,72 +222,30 @@
   display: block;
   width: 100%;
   height: auto;
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 61%,
-    rgba(0, 0, 0, 0.97) 64%,
-    rgba(0, 0, 0, 0.72) 69%,
-    rgba(0, 0, 0, 0.26) 73%,
-    transparent 77%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 61%,
-    rgba(0, 0, 0, 0.97) 64%,
-    rgba(0, 0, 0, 0.72) 69%,
-    rgba(0, 0, 0, 0.26) 73%,
-    transparent 77%
-  );
   filter: drop-shadow(-10px 14px 16px rgba(0, 0, 0, 0.52));
 }
 
 .hero-phone-screen-plane {
   position: absolute;
   z-index: 2;
-  top: 18.4%;
-  left: 32.2%;
-  width: 33.6%;
-  height: 52.5%;
+  top: 4.6%;
+  left: 26.2%;
+  width: 48.7%;
+  height: 80%;
   overflow: hidden;
-  transform: skewY(8deg);
+  transform: skewY(8.15deg);
   transform-origin: 0 0;
-  border-radius: 34px 38px 46px 30px / 42px 38px 62px 54px;
-  background:
-    radial-gradient(ellipse 100% 70% at 14% 39%, rgba(0, 92, 110, 0.68), transparent 58%),
-    radial-gradient(ellipse 90% 68% at 84% 59%, rgba(89, 35, 126, 0.66), transparent 59%),
-    radial-gradient(ellipse 76% 55% at 48% 35%, rgba(5, 54, 75, 0.58), transparent 68%),
-    linear-gradient(160deg, #02090c 0%, #04252e 34%, #121125 66%, #030305 100%);
-  box-shadow:
-    inset 0 0 24px rgba(255, 255, 255, 0.035),
-    inset 8px 0 28px rgba(0, 105, 120, 0.08);
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 81%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 81%, transparent 100%);
+  border-radius: 38px 28px 30px 31px / 43px 15px 34px 38px;
+  background: #05080b;
+  box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.035);
 }
 
-.hero-phone-screen-atmosphere {
-  position: absolute;
-  inset: 0;
-  background:
-    repeating-radial-gradient(circle at 35% 44%, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 4px),
-    linear-gradient(91deg, rgba(0, 0, 0, 0.18), transparent 22%, transparent 78%, rgba(0, 0, 0, 0.3));
-  mix-blend-mode: soft-light;
-  opacity: 0.7;
-}
-
-.hero-phone-brand-lockup {
-  position: absolute;
-  z-index: 1;
-  top: 47%;
-  left: 50%;
-  width: 61%;
-  aspect-ratio: 1362 / 344;
-  transform: translate(-50%, -50%);
-  background: linear-gradient(98deg, #8f7042 0%, #e2c27c 45%, #a47f45 74%, #72552f 100%);
-  -webkit-mask: url('/images/soho-observer-logo.svg') center / contain no-repeat;
-  mask: url('/images/soho-observer-logo.svg') center / contain no-repeat;
-  filter: drop-shadow(0 0 8px rgba(215, 176, 94, 0.16));
+.hero-phone-screen-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  filter: brightness(0.9) contrast(1.045) saturate(0.94);
 }
 
 .hero-phone-screen-sheen {
@@ -277,17 +253,17 @@
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(112deg, rgba(255, 255, 255, 0.08), transparent 20%, transparent 76%, rgba(113, 64, 151, 0.08)),
-    radial-gradient(ellipse at 24% 46%, rgba(7, 118, 137, 0.12), transparent 58%);
+    linear-gradient(110deg, rgba(255, 255, 255, 0.09), transparent 17%, transparent 75%, rgba(83, 47, 112, 0.08)),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.08), transparent 24%, transparent 86%, rgba(0, 0, 0, 0.18));
 }
 
 .hero-phone-glow {
   position: absolute;
   z-index: 0;
-  top: 17%;
-  left: 5%;
-  width: 92%;
-  height: 58%;
+  top: 11%;
+  left: 6%;
+  width: 90%;
+  height: 68%;
   pointer-events: none;
   background:
     radial-gradient(ellipse at 25% 50%, rgba(0, 113, 144, 0.24) 0%, rgba(0, 73, 96, 0.12) 35%, transparent 68%),
