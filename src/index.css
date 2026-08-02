@@ -181,13 +181,16 @@
 .soho-hero {
   position: relative;
   width: 100%;
-  min-height: 100svh;
+  min-height: calc(100svh + 90px);
   overflow: hidden;
   color: #f5f5f5;
   isolation: isolate;
   background: #010101;
 }
 
+/* No mask or overflow rule may live on the stage: a mask clips to the border
+   box, which sliced the blurred glow off with a hard rectangular edge. The
+   bottom fade therefore belongs to the artwork and the glow individually. */
 .hero-phone-stage {
   position: absolute;
   z-index: 1;
@@ -196,45 +199,6 @@
   width: min(45.45vw, 760px);
   aspect-ratio: 2 / 3;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 66%,
-    rgba(0, 0, 0, 0.98) 68%,
-    rgba(0, 0, 0, 0.72) 72%,
-    rgba(0, 0, 0, 0.34) 77%,
-    transparent 83%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 66%,
-    rgba(0, 0, 0, 0.98) 68%,
-    rgba(0, 0, 0, 0.72) 72%,
-    rgba(0, 0, 0, 0.34) 77%,
-    transparent 83%
-  );
-}
-
-.hero-phone-stage::after {
-  content: '';
-  position: absolute;
-  z-index: 4;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 66% 42% at 51% 56%, transparent 0%, transparent 48%, rgba(1, 1, 1, 0.1) 100%),
-    linear-gradient(
-      to bottom,
-      transparent 0%,
-      transparent 61%,
-      rgba(1, 1, 1, 0.08) 64%,
-      rgba(1, 1, 1, 0.28) 68%,
-      rgba(1, 1, 1, 0.64) 73%,
-      rgba(1, 1, 1, 0.9) 78%,
-      rgba(1, 1, 1, 0.99) 83%,
-      #010101 88%
-    );
 }
 
 .hero-phone-art {
@@ -244,21 +208,62 @@
   width: 100%;
   height: auto;
   filter: drop-shadow(-10px 14px 16px rgba(0, 0, 0, 0.52));
+  /* Long smoothstep dissolve: imperceptible at the top of the ramp, fully gone
+     by the bottom bezel. The many stops are what keep it from banding across
+     such a tall gradient. */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 40%,
+    rgba(0, 0, 0, 0.97) 46%,
+    rgba(0, 0, 0, 0.88) 51%,
+    rgba(0, 0, 0, 0.74) 55%,
+    rgba(0, 0, 0, 0.56) 59%,
+    rgba(0, 0, 0, 0.38) 62%,
+    rgba(0, 0, 0, 0.2) 65%,
+    rgba(0, 0, 0, 0.08) 67%,
+    transparent 69%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 40%,
+    rgba(0, 0, 0, 0.97) 46%,
+    rgba(0, 0, 0, 0.88) 51%,
+    rgba(0, 0, 0, 0.74) 55%,
+    rgba(0, 0, 0, 0.56) 59%,
+    rgba(0, 0, 0, 0.38) 62%,
+    rgba(0, 0, 0, 0.2) 65%,
+    rgba(0, 0, 0, 0.08) 67%,
+    transparent 69%
+  );
 }
 
 .hero-phone-glow {
   position: absolute;
   z-index: 0;
-  top: 14%;
-  left: -28%;
-  width: 145%;
-  height: 62%;
+  top: 19%;
+  left: -14%;
+  width: 122%;
+  height: 52%;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 20% 47%, rgba(0, 127, 158, 0.34) 0%, rgba(0, 77, 103, 0.17) 36%, transparent 69%),
-    radial-gradient(ellipse at 49% 59%, rgba(9, 103, 76, 0.2) 0%, rgba(4, 70, 57, 0.1) 37%, transparent 67%),
-    radial-gradient(ellipse at 78% 57%, rgba(91, 31, 145, 0.3) 0%, rgba(53, 18, 93, 0.14) 40%, transparent 71%);
-  filter: blur(62px);
+    /* Painted over the bloom (first layer wins) so the colour dies out with the
+       phone. It has to be a background layer rather than a mask: a mask would
+       clip the blur back to this box and put the hard edge straight back. */
+    linear-gradient(
+      to bottom,
+      rgba(1, 1, 1, 0) 0%,
+      rgba(1, 1, 1, 0) 44%,
+      rgba(1, 1, 1, 0.28) 62%,
+      rgba(1, 1, 1, 0.62) 78%,
+      rgba(1, 1, 1, 0.9) 92%,
+      rgba(1, 1, 1, 1) 100%
+    ),
+    radial-gradient(ellipse at 24% 47%, rgba(0, 127, 158, 0.2) 0%, rgba(0, 77, 103, 0.09) 36%, transparent 68%),
+    radial-gradient(ellipse at 50% 59%, rgba(9, 103, 76, 0.12) 0%, rgba(4, 70, 57, 0.055) 37%, transparent 66%),
+    radial-gradient(ellipse at 76% 57%, rgba(91, 31, 145, 0.18) 0%, rgba(53, 18, 93, 0.08) 40%, transparent 70%);
+  filter: blur(70px);
 }
 
 .hero-copy {
@@ -275,14 +280,15 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* Barlow Condensed semibold, matching every section <h2> on the page. */
 .hero-copy h1 {
   margin: 0;
   color: #f4f4f4;
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-  font-size: clamp(44px, 3.35vw, 56px);
-  font-weight: 300;
-  line-height: 1.04;
-  letter-spacing: -0.045em;
+  font-family: "Barlow Condensed", "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(52px, 4.4vw, 74px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
 }
 
 .hero-copy p {
@@ -297,12 +303,12 @@
 
 .hero-app-store {
   display: inline-flex;
-  width: 165px;
-  height: 54px;
+  width: 140px;
+  height: 46px;
   margin-top: 29px;
   align-items: center;
-  gap: 10px;
-  padding: 0 13px;
+  gap: 8px;
+  padding: 0 11px;
   color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.32);
   border-radius: 6px;
@@ -330,13 +336,13 @@
 
 .hero-app-store-copy span {
   color: rgba(255, 255, 255, 0.72);
-  font-size: 10px;
+  font-size: 9px;
   line-height: 1;
 }
 
 .hero-app-store-copy strong {
   margin-top: 2px;
-  font-size: 21px;
+  font-size: 18px;
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.02em;
@@ -345,7 +351,7 @@
 @media (max-width: 1023px) {
   .soho-hero {
     display: grid;
-    min-height: 900px;
+    min-height: 960px;
     grid-template-columns: 48% 52%;
     align-items: center;
     padding: 96px 5vw 0;
@@ -371,7 +377,7 @@
   }
 
   .hero-copy h1 {
-    font-size: clamp(42px, 5.4vw, 53px);
+    font-size: clamp(52px, 6.8vw, 68px);
   }
 
   .hero-copy p {
@@ -386,20 +392,20 @@
 @media (max-width: 767px) {
   .soho-hero {
     display: flex;
-    min-height: 1080px;
+    min-height: 1140px;
     flex-direction: column;
     align-items: center;
-    padding: 130px 24px 0;
+    padding: 104px 24px 0;
   }
 
   .hero-copy {
-    order: 1;
+    order: 2;
     width: min(100%, 430px);
     padding: 0;
   }
 
   .hero-copy h1 {
-    font-size: clamp(42px, 12vw, 52px);
+    font-size: clamp(50px, 14.5vw, 64px);
   }
 
   .hero-copy p {
@@ -413,21 +419,22 @@
   }
 
   .hero-phone-stage {
-    order: 2;
-    width: min(158vw, 600px);
+    --hero-phone-w: min(158vw, 600px);
+    order: 1;
+    width: var(--hero-phone-w);
     height: auto;
-    margin-top: -8px;
+    /* The art's mask hides its bottom ~31%, but the element still reserves that
+       space. Reclaim it (0.31 x 1.5 x width) so the headline sits just below
+       where the phone visually dissolves instead of after a tall black gap. */
+    margin-bottom: calc(var(--hero-phone-w) * -0.465 + 28px);
   }
 }
 
 @media (max-width: 420px) {
   .soho-hero {
-    min-height: 1000px;
+    min-height: 1060px;
+    padding-block-start: 92px;
     padding-inline: 20px;
-  }
-
-  .hero-phone-stage {
-    margin-top: -24px;
   }
 }
 

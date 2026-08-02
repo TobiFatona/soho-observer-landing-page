@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { m, AnimatePresence } from 'framer-motion'
+import GoldEyeLogo from '@/components/ui/GoldEyeLogo'
 
 const EASE = [0.22, 1, 0.36, 1]
 
@@ -200,11 +201,9 @@ export default function Navbar() {
             className="relative z-10 block h-[28px] w-[112px] shrink-0"
             aria-label="Soho Observer home"
           >
-            <span
-              className={`block h-full w-full transition-opacity duration-300 ${
-                onDark ? 'gold-logo-static opacity-90' : 'gold-logo-static opacity-100'
-              }`}
-              aria-hidden="true"
+            <GoldEyeLogo
+              size={20}
+              className={`transition-opacity duration-300 ${onDark ? 'opacity-90' : 'opacity-100'}`}
             />
           </a>
 
@@ -230,9 +229,7 @@ export default function Navbar() {
                 window.dispatchEvent(new CustomEvent('soho:switch-to-login'))
                 document.getElementById('waitlist')?.scrollIntoView({ behavior: 'smooth' })
               }}
-              className={`font-sans text-[12px] xl:text-[13px] transition-colors duration-300 whitespace-nowrap ${
-                onDark ? 'text-parchment hover:text-gold' : 'text-charcoal hover:text-gold'
-              }`}
+              className="font-sans text-[12px] xl:text-[13px] text-gray-warm hover:text-gold transition-colors duration-300 whitespace-nowrap"
             >
               Log in
             </button>
