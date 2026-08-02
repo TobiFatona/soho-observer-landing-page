@@ -1,5 +1,3 @@
-import appHomeReference from '../../../design-reference/app-home-reference.png'
-
 function AppStoreBadge() {
   return (
     <a
@@ -29,14 +27,9 @@ function HeroPhone() {
         alt=""
       />
       <div className="hero-phone-screen-plane">
-        <img src={appHomeReference} alt="" />
+        <span className="hero-phone-screen-atmosphere" />
+        <span className="hero-phone-brand-lockup" />
         <span className="hero-phone-screen-sheen" />
-      </div>
-      <div className="hero-phone-status">
-        <strong>11:41</strong>
-        <span className="hero-phone-signal" />
-        <span className="hero-phone-wifi" />
-        <span className="hero-phone-battery">69</span>
       </div>
     </div>
   )

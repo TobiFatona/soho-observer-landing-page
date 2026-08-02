@@ -236,18 +236,40 @@
   transform: skewY(8deg);
   transform-origin: 0 0;
   border-radius: 34px 38px 46px 30px / 42px 38px 62px 54px;
-  background: #060708;
-  box-shadow: inset 0 0 24px rgba(255, 255, 255, 0.035);
+  background:
+    radial-gradient(ellipse 100% 70% at 14% 39%, rgba(0, 92, 110, 0.68), transparent 58%),
+    radial-gradient(ellipse 90% 68% at 84% 59%, rgba(89, 35, 126, 0.66), transparent 59%),
+    radial-gradient(ellipse 76% 55% at 48% 35%, rgba(5, 54, 75, 0.58), transparent 68%),
+    linear-gradient(160deg, #02090c 0%, #04252e 34%, #121125 66%, #030305 100%);
+  box-shadow:
+    inset 0 0 24px rgba(255, 255, 255, 0.035),
+    inset 8px 0 28px rgba(0, 105, 120, 0.08);
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 81%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 0%, #000 81%, transparent 100%);
 }
 
-.hero-phone-screen-plane img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: fill;
-  filter: brightness(0.82) contrast(1.04) saturate(0.9);
+.hero-phone-screen-atmosphere {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-radial-gradient(circle at 35% 44%, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 4px),
+    linear-gradient(91deg, rgba(0, 0, 0, 0.18), transparent 22%, transparent 78%, rgba(0, 0, 0, 0.3));
+  mix-blend-mode: soft-light;
+  opacity: 0.7;
+}
+
+.hero-phone-brand-lockup {
+  position: absolute;
+  z-index: 1;
+  top: 47%;
+  left: 50%;
+  width: 61%;
+  aspect-ratio: 1362 / 344;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(98deg, #8f7042 0%, #e2c27c 45%, #a47f45 74%, #72552f 100%);
+  -webkit-mask: url('/images/soho-observer-logo.svg') center / contain no-repeat;
+  mask: url('/images/soho-observer-logo.svg') center / contain no-repeat;
+  filter: drop-shadow(0 0 8px rgba(215, 176, 94, 0.16));
 }
 
 .hero-phone-screen-sheen {
@@ -255,57 +277,8 @@
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(112deg, rgba(255, 255, 255, 0.075), transparent 19%, transparent 76%, rgba(113, 64, 151, 0.07)),
-    radial-gradient(ellipse at 28% 48%, rgba(4, 91, 111, 0.085), transparent 58%);
-}
-
-.hero-phone-status {
-  position: absolute;
-  z-index: 3;
-  top: 19.25%;
-  left: 36.45%;
-  width: 23.2%;
-  display: flex;
-  align-items: center;
-  color: rgba(255, 255, 255, 0.88);
-  font-family: Inter, sans-serif;
-  font-size: clamp(5px, 0.61vw, 10px);
-  line-height: 1;
-  transform: skewY(10.9deg);
-  transform-origin: 0 0;
-}
-
-.hero-phone-status strong {
-  margin-right: auto;
-  font-weight: 600;
-}
-
-.hero-phone-signal {
-  width: 10px;
-  height: 7px;
-  margin-right: 3px;
-  background: linear-gradient(to top, currentColor 0 100%) 0 100% / 2px 35% no-repeat,
-    linear-gradient(to top, currentColor 0 100%) 4px 100% / 2px 65% no-repeat,
-    linear-gradient(to top, currentColor 0 100%) 8px 100% / 2px 100% no-repeat;
-}
-
-.hero-phone-wifi {
-  width: 8px;
-  height: 6px;
-  margin-right: 3px;
-  border-top: 1px solid currentColor;
-  border-radius: 50%;
-  transform: rotate(-10deg);
-}
-
-.hero-phone-battery {
-  display: grid;
-  min-width: 14px;
-  height: 8px;
-  place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.76);
-  border-radius: 2px;
-  font-size: 5px;
+    linear-gradient(112deg, rgba(255, 255, 255, 0.08), transparent 20%, transparent 76%, rgba(113, 64, 151, 0.08)),
+    radial-gradient(ellipse at 24% 46%, rgba(7, 118, 137, 0.12), transparent 58%);
 }
 
 .hero-phone-glow {
