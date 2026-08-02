@@ -25,13 +25,18 @@ function HeroPhone() {
       <div className="hero-phone-glow" aria-hidden="true" />
       <img
         className="hero-phone-art"
-        src="/images/iphone-hero-template-v2.png"
+        src="/images/iphone-hero-container-final.png"
         alt=""
       />
       <div className="hero-phone-screen-plane">
         <img className="hero-phone-screen-image" src={appHomeOverlay} alt="" />
         <span className="hero-phone-screen-sheen" />
       </div>
+      <img
+        className="hero-phone-frame"
+        src="/images/iphone-hero-frame-final.png"
+        alt=""
+      />
     </div>
   )
 }
