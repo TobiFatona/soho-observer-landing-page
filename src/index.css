@@ -269,7 +269,7 @@
 .hero-copy {
   position: absolute;
   z-index: 2;
-  top: min(36.55vh, 344px);
+  top: min(34vh, 320px);
   left: calc(50% + 8px);
   width: min(440px, calc(50vw - 64px));
   animation: hero-copy-in 900ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both;
