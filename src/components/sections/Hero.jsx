@@ -1,4 +1,4 @@
-import { IPhoneMockup } from 'react-device-mockup'
+import appHomeReference from '../../../design-reference/app-home-reference.png'
 
 function AppStoreBadge() {
   return (
@@ -21,23 +21,22 @@ function AppStoreBadge() {
 
 function HeroPhone() {
   return (
-    <div className="hero-phone-stage">
+    <div className="hero-phone-stage" aria-hidden="true">
       <div className="hero-phone-glow" aria-hidden="true" />
-      <div className="hero-device-fade">
-        <IPhoneMockup
-          className="hero-device-mockup"
-          screenWidth={300}
-          screenType="island"
-          frameColor="#171717"
-          hideStatusBar
-          hideNavBar
-        >
-          <img
-            className="hero-device-screen"
-            src="/images/app-home-dark.png"
-            alt="Soho Observer home screen"
-          />
-        </IPhoneMockup>
+      <img
+        className="hero-phone-art"
+        src="/images/iphone-hero-transparent.png"
+        alt=""
+      />
+      <div className="hero-phone-screen-plane">
+        <img src={appHomeReference} alt="" />
+        <span className="hero-phone-screen-sheen" />
+      </div>
+      <div className="hero-phone-status">
+        <strong>11:41</strong>
+        <span className="hero-phone-signal" />
+        <span className="hero-phone-wifi" />
+        <span className="hero-phone-battery">69</span>
       </div>
     </div>
   )

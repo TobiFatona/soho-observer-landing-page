@@ -57,8 +57,8 @@ const AT_TOP_DESKTOP = {
   boxShadow: '0 0 0px rgba(0,0,0,0)',
   paddingTop: 29,
   paddingBottom: 20,
-  paddingLeft: '14.2vw',
-  paddingRight: '3.6vw',
+  paddingLeft: '13.15vw',
+  paddingRight: '11.45vw',
 }
 
 const AT_TOP_MOBILE = {
