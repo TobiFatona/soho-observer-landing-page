@@ -7,4 +7,4 @@ dist/
 # Browser-automation output and throwaway verification screenshots
 .playwright-mcp/
 /*.png
-.vite-*.log
+.vite*.log
