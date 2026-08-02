@@ -55,10 +55,10 @@ const AT_TOP_DESKTOP = {
   backgroundColor: 'rgba(245,242,239,0)',
   borderColor: 'rgba(232,229,225,0)',
   boxShadow: '0 0 0px rgba(0,0,0,0)',
-  paddingTop: 29,
-  paddingBottom: 20,
-  paddingLeft: '13.15vw',
-  paddingRight: '11.45vw',
+  paddingTop: 18,
+  paddingBottom: 14,
+  paddingLeft: 24,
+  paddingRight: 24,
 }
 
 const AT_TOP_MOBILE = {
@@ -197,7 +197,7 @@ export default function Navbar() {
         >
           <a
             href="#top"
-            className="relative z-10 block h-[34px] w-[134px] shrink-0"
+            className="relative z-10 block h-[28px] w-[112px] shrink-0"
             aria-label="Soho Observer home"
           >
             <span
@@ -209,12 +209,12 @@ export default function Navbar() {
           </a>
 
           {/* Desktop nav links */}
-          <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-6 lg:flex xl:gap-8">
+          <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-5 lg:flex xl:gap-6">
             {navLinks.map(({ label, href }) => (
               <a
                 key={label}
                 href={href}
-                className={`font-sans text-[14px] xl:text-[15px] transition-colors duration-300 whitespace-nowrap ${
+                className={`font-sans text-[12px] xl:text-[13px] transition-colors duration-300 whitespace-nowrap ${
                   onDark ? 'text-parchment/85 hover:text-gold' : 'text-gray-warm hover:text-gold'
                 }`}
               >
@@ -224,13 +224,13 @@ export default function Navbar() {
           </nav>
 
           {/* Desktop CTAs */}
-          <div className="ml-auto hidden lg:flex items-center gap-4 xl:gap-6 shrink-0">
+          <div className="ml-auto hidden lg:flex items-center gap-3 xl:gap-4 shrink-0">
             <button
               onClick={() => {
                 window.dispatchEvent(new CustomEvent('soho:switch-to-login'))
                 document.getElementById('waitlist')?.scrollIntoView({ behavior: 'smooth' })
               }}
-              className={`font-sans text-[14px] xl:text-[15px] transition-colors duration-300 whitespace-nowrap ${
+              className={`font-sans text-[12px] xl:text-[13px] transition-colors duration-300 whitespace-nowrap ${
                 onDark ? 'text-parchment hover:text-gold' : 'text-charcoal hover:text-gold'
               }`}
             >
@@ -260,7 +260,7 @@ export default function Navbar() {
               <GlowAnchor
                 href="#waitlist"
                 onClick={() => window.dispatchEvent(new CustomEvent('soho:switch-to-join'))}
-                className="relative z-10 inline-flex font-sans text-[13px] font-medium rounded-full px-6 py-3 whitespace-nowrap bg-charcoal text-parchment"
+                className="relative z-10 inline-flex font-sans text-[11px] font-medium rounded-full px-4 py-2 whitespace-nowrap bg-charcoal text-parchment"
               >
                 Join the Waitlist
               </GlowAnchor>
