@@ -1,5 +1,3 @@
-import appHomeOverlay from '../../../design-reference/app-home-overlay-v2.png'
-
 function AppStoreBadge() {
   return (
     <a
@@ -25,16 +23,7 @@ function HeroPhone() {
       <div className="hero-phone-glow" aria-hidden="true" />
       <img
         className="hero-phone-art"
-        src="/images/iphone-hero-container-final.png"
-        alt=""
-      />
-      <div className="hero-phone-screen-plane">
-        <img className="hero-phone-screen-image" src={appHomeOverlay} alt="" />
-        <span className="hero-phone-screen-sheen" />
-      </div>
-      <img
-        className="hero-phone-frame"
-        src="/images/iphone-hero-frame-final.png"
+        src="/images/iphone-hero-composite-final.png"
         alt=""
       />
     </div>
