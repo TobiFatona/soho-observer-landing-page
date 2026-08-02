@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1440" viewBox="0 0 2560 1440">
+
+  <!-- Gold background — full bleed -->
+  <rect width="2560" height="1440" fill="#C4A96E"/>
+
+  <!--
+    YouTube safe zone: 1546×423 px centred → x=[507,2053], y=[509,932].
+    Faint guide rect (stroke-opacity 0.06 — invisible in practice).
+  -->
+  <rect
+    x="507" y="509" width="1546" height="423"
+    fill="none" stroke="white" stroke-width="2" stroke-opacity="0.06"
+  />
+
+  <!--
+    Inline logo lockup centred at canvas centre (1280, 720) — eye left, wordmark right.
+    Eye: scale=4, 160×96, viewBox="-2 -2 40 24"
+      iris → page(560+(18+2)×4, 672+(10+2)×4) = (640, 720)
+      visual right edge: 560+(35+2)×4 = 708
+    Gap: 80 px → text at x=788
+  -->
+
+  <!-- Eye icon — white on gold, pupil matches background -->
+  <svg x="560" y="672" width="160" height="96" viewBox="-2 -2 40 24" overflow="visible">
+    <path
+      d="M1 10 C6 2,13 0,18 0 C23 0,30 2,35 10 C30 18,23 20,18 20 C13 20,6 18,1 10Z"
+      stroke="white" stroke-width="0.45" fill="none" stroke-linejoin="round"
+    />
+    <circle cx="18" cy="10" r="6.5" fill="white"/>
+    <circle cx="18" cy="10" r="2.6" fill="#C4A96E"/>
+  </svg>
+
+  <!-- Wordmark — white, Inter medium, 0.22 em tracking -->
+  <text
+    x="788" y="720"
+    dominant-baseline="central"
+    font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif"
+    font-weight="500"
+    font-size="110"
+    letter-spacing="24"
+    fill="white"
+  >SOHO OBSERVER</text>
+
+</svg>

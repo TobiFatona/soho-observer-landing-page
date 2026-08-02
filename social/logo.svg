@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="60" viewBox="0 0 420 60" fill="none">
+  <defs>
+    <style><![CDATA[
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+    ]]></style>
+    <linearGradient id="gold-shimmer" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B8965A"/>
+      <stop offset="50%" stop-color="#E0C893"/>
+      <stop offset="100%" stop-color="#B8965A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Gold eye, vertically centred. Native viewBox -2 -2 40 24 scaled to 50x30. -->
+  <svg x="6" y="15" width="50" height="30" viewBox="-2 -2 40 24" overflow="visible">
+    <path
+      d="M1 10 C6 2, 13 0, 18 0 C23 0, 30 2, 35 10 C30 18, 23 20, 18 20 C13 20, 6 18, 1 10Z"
+      stroke="#C4A96E" stroke-width="1.2" fill="none" stroke-linejoin="round"
+    />
+    <circle cx="18" cy="10" r="6.5" fill="#C4A96E"/>
+    <circle cx="18" cy="10" r="2.6" fill="white"/>
+  </svg>
+
+  <!-- Wordmark -->
+  <text x="68" y="38"
+        font-family="Inter, sans-serif"
+        font-size="22"
+        font-weight="500"
+        letter-spacing="4.8"
+        fill="url(#gold-shimmer)">SOHO OBSERVER</text>
+</svg>

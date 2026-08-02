@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="500" viewBox="0 0 1500 500">
+
+  <!-- Gold background -->
+  <rect width="1500" height="500" fill="#C4A96E"/>
+
+  <!--
+    Inline logo lockup centred at (750, 250) — eye left, wordmark right.
+    Eye: scale=3, 120×72, viewBox="-2 -2 40 24"
+      iris → page(220+(18+2)×3, 214+(10+2)×3) = (280, 250)
+      visual right edge: 220+(35+2)×3 = 331
+    Gap: 60 px → text at x=391
+  -->
+
+  <!-- Eye icon — white on gold, pupil matches background -->
+  <svg x="220" y="214" width="120" height="72" viewBox="-2 -2 40 24" overflow="visible">
+    <path
+      d="M1 10 C6 2,13 0,18 0 C23 0,30 2,35 10 C30 18,23 20,18 20 C13 20,6 18,1 10Z"
+      stroke="white" stroke-width="0.5" fill="none" stroke-linejoin="round"
+    />
+    <circle cx="18" cy="10" r="6.5" fill="white"/>
+    <circle cx="18" cy="10" r="2.6" fill="#C4A96E"/>
+  </svg>
+
+  <!-- Wordmark — white, Inter medium, 0.22 em tracking -->
+  <text
+    x="391" y="250"
+    dominant-baseline="central"
+    font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif"
+    font-weight="500"
+    font-size="80"
+    letter-spacing="18"
+    fill="white"
+  >SOHO OBSERVER</text>
+
+</svg>

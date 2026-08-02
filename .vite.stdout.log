@@ -1,0 +1,67 @@
+
+> soho-observer-landing@0.1.0 dev
+> vite --host 127.0.0.1
+
+
+  [32m[1mVITE[22m v5.4.21[39m  [2mready in [0m[1m2488[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m5173[22m/[39m
+[2m18:35:26[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2m18:35:35[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/sections/Hero.jsx, /src/index.css[22m
+[2m18:35:41[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/sections/Hero.jsx, /src/index.css[22m
+[2m18:35:46[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/sections/Hero.jsx, /src/index.css[22m
+[2m18:35:52[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/sections/Hero.jsx, /src/index.css[22m
+[2m18:35:56[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/sections/Hero.jsx, /src/index.css[22m
+[2m18:36:03[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/sections/Hero.jsx, /src/index.css[22m
+[2m18:36:11[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/sections/Hero.jsx, /src/index.css[22m
+[2m18:36:17[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/sections/Hero.jsx, /src/index.css[22m
+[2m18:36:23[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/sections/Hero.jsx, /src/index.css[22m
+[2m18:36:29[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/layout/Navbar.jsx, /src/index.css[22m
+[2m18:36:35[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/layout/Navbar.jsx, /src/index.css[22m
+[2m18:36:42[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/layout/Navbar.jsx, /src/index.css[22m
+[2m18:36:48[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/layout/Navbar.jsx, /src/index.css[22m
+[2m18:36:53[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/layout/Navbar.jsx, /src/index.css[22m
+[2m18:37:02[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/layout/Navbar.jsx, /src/index.css[22m
+[2m18:37:06[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/ui/GoldEyeLogo.jsx, /src/index.css[22m
+[2m18:38:25[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2m18:38:30[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2m18:38:37[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/sections/Hero.jsx, /src/index.css[22m
+[2m18:40:50[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2m18:41:00[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2m18:41:06[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/sections/Hero.jsx, /src/index.css[22m
+[2m18:41:12[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/sections/Hero.jsx, /src/index.css[22m
+[2m18:41:20[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2m18:41:26[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2m18:41:31[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/sections/Hero.jsx, /src/index.css[22m
+[2m10:57:36[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2m10:57:36[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/ui/GoldEyeLogo.jsx, /src/index.css[22m
+[2m10:57:36[22m [36m[1m[vite][22m[39m [33mhmr invalidate [39m[2m/src/components/ui/GoldEyeLogo.jsx[22m Could not Fast Refresh (export removed)
+[2m10:57:36[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/layout/Footer.jsx, /src/index.css, /src/components/layout/Navbar.jsx[22m
+[2m12:14:28[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/sections/Hero.jsx, /src/index.css[22m
+[2m12:14:48[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2m12:15:37[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/sections/Hero.jsx, /src/index.css[22m
+[2m12:15:37[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2m12:27:07[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/sections/Hero.jsx, /src/index.css[22m
+[2m12:27:07[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2m12:27:07[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/layout/Navbar.jsx, /src/index.css[22m
+[2m12:27:36[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/ui/GoldEyeLogo.jsx, /src/index.css[22m
+[2m12:27:36[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/layout/Navbar.jsx, /src/index.css[22m
+[2m12:27:36[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2m12:28:15[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2m12:32:05[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/sections/Hero.jsx, /src/index.css[22m
+[2m12:33:21[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2m12:33:44[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/sections/Hero.jsx, /src/index.css[22m
+[2m12:33:44[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2m12:33:51[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2m12:43:40[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/sections/Hero.jsx, /src/index.css[22m
+[2m12:44:26[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2m12:44:32[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2m12:45:55[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/sections/Hero.jsx, /src/index.css[22m
+[2m12:45:55[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2m12:54:00[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/sections/Hero.jsx, /src/index.css[22m
+[2m12:54:01[22m [36m[1m[vite][22m[39m [32m✨ new dependencies optimized: [33mreact-device-mockup[32m[39m
+[2m12:54:01[22m [36m[1m[vite][22m[39m [32m✨ optimized dependencies changed. reloading[39m
+[2m12:54:18[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/sections/Hero.jsx, /src/index.css[22m
+[2m12:55:03[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2m12:55:21[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2m13:05:12[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/layout/Navbar.jsx, /src/index.css[22m
