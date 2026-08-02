@@ -279,7 +279,7 @@
   color: #f4f4f4;
   font-family: Inter, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   font-size: clamp(44px, 3.35vw, 56px);
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.04;
   letter-spacing: -0.045em;
 }
@@ -289,7 +289,7 @@
   color: rgba(238, 238, 238, 0.76);
   font-family: Inter, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   font-size: 17px;
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.55;
   letter-spacing: -0.016em;
 }
