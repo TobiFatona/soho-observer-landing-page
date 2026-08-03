@@ -280,10 +280,13 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Barlow Condensed semibold, matching every section <h2> on the page. */
+/* Barlow Condensed semibold, matching every section <h2> on the page. Both the
+   headline and the paragraph rest slightly under full brightness; the torch
+   below lifts them to full only where the cursor is. Alpha lives in `color`
+   rather than `opacity` so it never fights the entry animation on .hero-copy. */
 .hero-copy h1 {
   margin: 0;
-  color: #f4f4f4;
+  color: rgba(244, 244, 244, 0.82);
   font-family: "Barlow Condensed", "Helvetica Neue", Arial, sans-serif;
   font-size: clamp(52px, 4.4vw, 74px);
   font-weight: 500;
@@ -293,12 +296,75 @@
 
 .hero-copy p {
   margin: 25px 0 0;
-  color: rgba(238, 238, 238, 0.76);
+  color: rgba(238, 238, 238, 0.62);
   font-family: Inter, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   font-size: 17px;
   font-weight: 300;
   line-height: 1.55;
   letter-spacing: -0.016em;
+}
+
+/* ── Torch ───────────────────────────────────────────────────────────────
+   A pixel-identical duplicate of the copy, lit to full brightness and revealed
+   through a radial mask centred on the cursor. Masking the *duplicate* rather
+   than restyling the original is what makes the effect local: the base text
+   keeps its dimmed colour everywhere the mask is transparent, and the glyphs
+   cross-fade to lit as the circle passes over them.
+
+   Hero.jsx writes --torch-x/y/on; the radius lives here so it stays a design
+   value rather than a magic number in the component. */
+.hero-copy-torch {
+  --torch-r: 130px;
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+  opacity: var(--torch-on, 0);
+  transition: opacity 300ms ease;
+  -webkit-mask-image: radial-gradient(
+    circle var(--torch-r) at var(--torch-x, -999px) var(--torch-y, -999px),
+    #000 0%,
+    rgba(0, 0, 0, 0.92) 32%,
+    rgba(0, 0, 0, 0.6) 58%,
+    rgba(0, 0, 0, 0.24) 80%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle var(--torch-r) at var(--torch-x, -999px) var(--torch-y, -999px),
+    #000 0%,
+    rgba(0, 0, 0, 0.92) 32%,
+    rgba(0, 0, 0, 0.6) 58%,
+    rgba(0, 0, 0, 0.24) 80%,
+    transparent 100%
+  );
+}
+
+/* The duplicate inherits every typographic rule from .hero-copy h1/p above, so
+   only colour and bloom are restated — anything else would break alignment.
+   Transitions are killed here or the lit layer would lag the cursor. */
+.hero-copy-torch h1 {
+  color: #ffffff;
+  text-shadow:
+    0 0 18px rgba(255, 255, 255, 0.34),
+    0 0 44px rgba(196, 169, 110, 0.26);
+  transition: none;
+}
+
+.hero-copy-torch p {
+  color: #f4f4f4;
+  text-shadow:
+    0 0 14px rgba(255, 255, 255, 0.22),
+    0 0 32px rgba(196, 169, 110, 0.16);
+  transition: none;
+}
+
+/* No cursor to follow on touch, and mobile stacks the copy differently. */
+@media (hover: none) {
+  .hero-copy-torch {
+    display: none;
+  }
 }
 
 .hero-app-store {
@@ -395,13 +461,14 @@
     min-height: 1140px;
     flex-direction: column;
     align-items: center;
-    padding: 104px 24px 0;
+    padding: 68px 24px 0;
   }
 
   .hero-copy {
     order: 2;
     width: min(100%, 430px);
     padding: 0;
+    text-align: center;
   }
 
   .hero-copy h1 {
@@ -409,8 +476,10 @@
   }
 
   .hero-copy p {
+    /* Auto margins, not just text-align: the paragraph is narrower than its
+       column, so the box itself has to be centred too. */
     max-width: 390px;
-    margin-top: 22px;
+    margin: 22px auto 0;
     font-size: 15px;
   }
 
@@ -426,14 +495,14 @@
     /* The art's mask hides its bottom ~31%, but the element still reserves that
        space. Reclaim it (0.31 x 1.5 x width) so the headline sits just below
        where the phone visually dissolves instead of after a tall black gap. */
-    margin-bottom: calc(var(--hero-phone-w) * -0.465 + 28px);
+    margin-bottom: calc(var(--hero-phone-w) * -0.465 + 64px);
   }
 }
 
 @media (max-width: 420px) {
   .soho-hero {
     min-height: 1060px;
-    padding-block-start: 92px;
+    padding-block-start: 60px;
     padding-inline: 20px;
   }
 }

@@ -1,3 +1,18 @@
+import { useRef } from 'react'
+
+/* Single source for the headline and body: the torch layer renders the exact
+   same markup a second time, and any drift between the two copies would show up
+   as a doubled, misaligned glyph under the light. */
+const HeroTitle = () => <>From inspiration<br />to identity.</>
+
+const HeroBody = () => (
+  <>
+    Identify the pieces that inspire you,<br className="hero-desktop-break" />
+    organise the wardrobe that defines you,<br className="hero-desktop-break" />
+    and refine your style with guidance <br className="hero-desktop-break" /> built around your taste.
+  </>
+)
+
 function AppStoreBadge() {
   return (
     <a
@@ -31,17 +46,43 @@ function HeroPhone() {
 }
 
 export default function Hero() {
+  const copyRef = useRef(null)
+
+  /* Torch: the lit duplicate of the copy is revealed through a radial mask that
+     follows the cursor, so only the glyphs within its radius come up to full
+     brightness. Written straight to CSS vars — routing this through state would
+     re-render the whole hero on every mousemove. */
+  const moveTorch = (e) => {
+    const el = copyRef.current
+    if (!el) return
+    const rect = el.getBoundingClientRect()
+    el.style.setProperty('--torch-x', `${e.clientX - rect.left}px`)
+    el.style.setProperty('--torch-y', `${e.clientY - rect.top}px`)
+    el.style.setProperty('--torch-on', '1')
+  }
+
+  const hideTorch = () => {
+    copyRef.current?.style.setProperty('--torch-on', '0')
+  }
+
   return (
     <section id="top" className="soho-hero" aria-labelledby="hero-heading">
       <HeroPhone />
 
-      <div className="hero-copy">
-        <h1 id="hero-heading">From inspiration<br />to identity.</h1>
-        <p>
-          Identify the pieces that inspire you,<br className="hero-desktop-break" />
-          organise the wardrobe that defines you,<br className="hero-desktop-break" />
-          and refine your style with guidance <br className="hero-desktop-break" /> built around your taste.</p>
+      <div
+        className="hero-copy"
+        ref={copyRef}
+        onMouseMove={moveTorch}
+        onMouseLeave={hideTorch}
+      >
+        <h1 id="hero-heading"><HeroTitle /></h1>
+        <p><HeroBody /></p>
         <AppStoreBadge />
+
+        <div className="hero-copy-torch" aria-hidden="true">
+          <h1><HeroTitle /></h1>
+          <p><HeroBody /></p>
+        </div>
       </div>
     </section>
   )
