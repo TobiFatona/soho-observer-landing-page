@@ -7,8 +7,10 @@ const HeroTitle = () => <>From inspiration<br />to identity.</>
 
 const HeroBody = () => (
   <>
-    Identify the pieces that inspire you,<br className="hero-desktop-break" />
-    organise the wardrobe that defines you,<br className="hero-desktop-break" />
+    {/* The spaces around each break are load-bearing: the breaks are hidden on
+        mobile, and without them the clauses would run together as "you,organise". */}
+    Identify the pieces that inspire you, <br className="hero-desktop-break" />
+    organise the wardrobe that defines you, <br className="hero-desktop-break" />
     and refine your style with guidance <br className="hero-desktop-break" /> built around your taste.
   </>
 )

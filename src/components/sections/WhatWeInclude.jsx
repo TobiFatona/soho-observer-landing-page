@@ -57,7 +57,8 @@ export default function WhatWeInclude() {
         </FadeInView>
 
         {/* Horizontal scroll feature cards */}
-        <div className="-mx-[8vw] px-[6vw] overflow-x-auto snap-x snap-mandatory scrollbar-hide flex gap-5 pb-4">
+        {/* relative z-10 keeps the bleeding row above the .page-grid rules */}
+        <div className="relative z-10 -mx-[8vw] px-[6vw] overflow-x-auto snap-x snap-mandatory scrollbar-hide flex gap-5 pb-4">
           {features.map((f, i) => (
             <m.div
               key={f.number}

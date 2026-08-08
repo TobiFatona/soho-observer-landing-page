@@ -176,6 +176,329 @@
   mask: url('/images/soho-observer-logo.svg') center / contain no-repeat;
 }
 
+/* ── Editorial grid ──────────────────────────────────────────────────────
+   Everything between the hero and the footer sits on a visible grid: two
+   vertical rules just outside the 8vw gutter every section pads to (px-[8vw]),
+   and a horizontal rule on each section boundary — including the first, which
+   draws the line under the hero.
+
+   --grid-breath is the gap between the rule and the text column it runs beside.
+   Drawn *on* 8vw the rule touched the first glyph of every heading; pulling the
+   rule outward rather than pushing the sections inward buys that separation
+   without restating the 8vw measure every section and its internal column maths
+   are calibrated against.
+
+   The rules are painted *over* the sections rather than behind them: each
+   section carries its own opaque background or gradient, so anything underneath
+   would simply be covered. z-index 5 keeps them above those backgrounds while
+   staying below the controls that already claim z-10/z-20, and they are inert
+   to the pointer so they never eat a click. */
+.page-grid {
+  --grid-line: rgba(26, 26, 26, 0.09);
+  --grid-breath: 2.2vw;
+  position: relative;
+}
+
+.page-grid::before,
+.page-grid::after {
+  content: '';
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--grid-line);
+  pointer-events: none;
+}
+
+.page-grid::before {
+  left: calc(8vw - var(--grid-breath));
+}
+
+.page-grid::after {
+  right: calc(8vw - var(--grid-breath));
+}
+
+.page-grid > section {
+  border-top: 1px solid var(--grid-line);
+}
+
+/* ── Liquid glass — the evidence cards in The Problem ────────────────────
+   Registering the pointer coordinates as typed custom properties is what makes
+   the effect read as liquid rather than as a cursor-locked sprite: typed
+   properties interpolate, so the lens eases toward the pointer and settles a
+   beat after it stops. Set from JS on pointermove (WhyChoose.jsx). */
+@property --mx {
+  syntax: '<length-percentage>';
+  inherits: true;
+  initial-value: 50%;
+}
+
+@property --my {
+  syntax: '<length-percentage>';
+  inherits: true;
+  initial-value: 50%;
+}
+
+.problem-card {
+  --mx: 50%;
+  --my: 50%;
+  transition:
+    --mx 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    --my 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.problem-card__img {
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Every layer below is inert to the pointer so the article keeps the hover and
+   the pointermove events stay on one element. */
+.problem-card__layer {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The glass itself: a real backdrop blur masked to a soft disc under the
+   cursor, so the photograph is only diffused where the pane is. The mask's
+   feathered edge does the refracting — a painted highlight alone reads flat. */
+.problem-card__lens {
+  -webkit-backdrop-filter: blur(9px) saturate(1.45) brightness(1.05);
+  backdrop-filter: blur(9px) saturate(1.45) brightness(1.05);
+  -webkit-mask-image: radial-gradient(
+    58% 58% at var(--mx) var(--my),
+    #000 0%,
+    rgba(0, 0, 0, 0.92) 42%,
+    rgba(0, 0, 0, 0.45) 68%,
+    transparent 86%
+  );
+  mask-image: radial-gradient(
+    58% 58% at var(--mx) var(--my),
+    #000 0%,
+    rgba(0, 0, 0, 0.92) 42%,
+    rgba(0, 0, 0, 0.45) 68%,
+    transparent 86%
+  );
+}
+
+/* Specular sheen riding the same coordinates, one stop cooler and one warm:
+   the gold is what keeps the highlight in the palette instead of reading as a
+   generic white torch. screen so it lifts the photograph rather than veiling it. */
+.problem-card__sheen {
+  background:
+    radial-gradient(
+      42% 42% at var(--mx) var(--my),
+      rgba(255, 255, 255, 0.26) 0%,
+      rgba(255, 255, 255, 0.08) 44%,
+      rgba(255, 255, 255, 0) 72%
+    ),
+    radial-gradient(
+      70% 70% at var(--mx) var(--my),
+      rgba(212, 175, 110, 0.2) 0%,
+      rgba(212, 175, 110, 0) 68%
+    );
+  mix-blend-mode: screen;
+}
+
+/* The pane's edge. A hairline all round plus a brighter top lip — the same
+   read as light catching the bevel of a physical piece of glass. */
+.problem-card__rim {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+}
+
+@media (hover: hover) {
+  .problem-card:hover {
+    box-shadow:
+      0 22px 44px -20px rgba(12, 10, 9, 0.55),
+      0 2px 10px -4px rgba(12, 10, 9, 0.3);
+  }
+
+  .problem-card:hover .problem-card__img {
+    transform: scale(1.045);
+  }
+
+  .problem-card:hover .problem-card__layer {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .problem-card,
+  .problem-card__img,
+  .problem-card__layer {
+    transition: none;
+  }
+
+  .problem-card:hover .problem-card__img {
+    transform: none;
+  }
+}
+
+/* ── Liquid glass — the step cards in The Solution ───────────────────────
+   Same lens machinery as .problem-card (shared --mx/--my, set from JS), but
+   inverted for a light ground. Over the near-white card the white pane of the
+   dark variant is invisible, so here the glass reads as a *brightening* — the
+   pane lifts and desaturates what is under it, and the edge is drawn in gold
+   rather than white, which is also what ties the hover to the section's
+   gold-shimmer headline. */
+.solution-card {
+  --mx: 50%;
+  --my: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(26, 26, 26, 0.07);
+  transition:
+    --mx 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    --my 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.solution-card__layer {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Weaker blur than the dark cards: the ground here is near-flat, so most of
+   what the pane has to work with is the product photography inside the card,
+   and a heavy blur would read as a smudge rather than as glass. */
+.solution-card__lens {
+  -webkit-backdrop-filter: blur(5px) saturate(1.18) brightness(1.05);
+  backdrop-filter: blur(5px) saturate(1.18) brightness(1.05);
+  -webkit-mask-image: radial-gradient(
+    56% 56% at var(--mx) var(--my),
+    #000 0%,
+    rgba(0, 0, 0, 0.88) 40%,
+    rgba(0, 0, 0, 0.4) 66%,
+    transparent 84%
+  );
+  mask-image: radial-gradient(
+    56% 56% at var(--mx) var(--my),
+    #000 0%,
+    rgba(0, 0, 0, 0.88) 40%,
+    rgba(0, 0, 0, 0.4) 66%,
+    transparent 84%
+  );
+}
+
+/* Normal blend, not screen: screen against a near-white card clips to flat
+   white and the highlight disappears. */
+.solution-card__sheen {
+  background:
+    radial-gradient(
+      40% 40% at var(--mx) var(--my),
+      rgba(255, 255, 255, 0.62) 0%,
+      rgba(255, 255, 255, 0.22) 46%,
+      rgba(255, 255, 255, 0) 74%
+    ),
+    radial-gradient(
+      66% 66% at var(--mx) var(--my),
+      rgba(196, 169, 110, 0.16) 0%,
+      rgba(196, 169, 110, 0) 70%
+    );
+}
+
+.solution-card__rim {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 0 22px rgba(196, 169, 110, 0.14);
+}
+
+@media (hover: hover) {
+  .solution-card:hover {
+    background: rgba(255, 255, 255, 0.82);
+    border-color: rgba(196, 169, 110, 0.42);
+    box-shadow:
+      0 20px 40px -22px rgba(26, 26, 26, 0.3),
+      0 2px 8px -4px rgba(26, 26, 26, 0.1);
+  }
+
+  .solution-card:hover .solution-card__layer {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solution-card,
+  .solution-card__layer {
+    transition: none;
+  }
+}
+
+/* ── Liquid glass — the outcome domes in The Result ──────────────────────
+   The page's third glass treatment and the only convex one: the cards above
+   are flat panes seen face-on, this is a bead resting on one. Two gradients
+   and two rings carry it — a warm body lit from the top, a crescent where the
+   light enters at the upper left, a bright top lip, and the warm bounce off
+   the ground along the bottom, which is what tips the disc into reading as
+   curved rather than as a flat coin.
+
+   No backdrop-filter here, unlike the card it sits on: the ground under a dome
+   is the card's own near-flat white, so a blur would have nothing to refract
+   and only cost a compositing layer, six times over. */
+.result-dome {
+  position: relative;
+  border-radius: 9999px;
+  background:
+    radial-gradient(62% 55% at 33% 25%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0) 64%),
+    radial-gradient(130% 118% at 50% 6%, #fffdf9 0%, #f8f1e6 54%, #ede0ce 100%);
+  box-shadow:
+    inset 0 2px 1.5px rgba(255, 255, 255, 0.95),
+    inset 0 -3px 4px rgba(196, 169, 110, 0.2),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.62),
+    0 12px 20px -12px rgba(26, 26, 26, 0.26),
+    0 2px 6px -3px rgba(26, 26, 26, 0.1);
+  transition: box-shadow 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The bead's inner edge. Inset rather than a second border on the body itself,
+   so there is a band of glass between the two rings and the dome reads as
+   having thickness. */
+.result-dome::before {
+  content: '';
+  position: absolute;
+  inset: 7%;
+  border-radius: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: inset 0 0 12px rgba(196, 169, 110, 0.14);
+  pointer-events: none;
+}
+
+/* Hover is driven by the card, not the dome: the card already lifts 6px under
+   framer, so the dome only warms its rim — a second translate here would read
+   as the bead sliding on a surface that is itself moving. The gold it warms to
+   is the same gold .solution-card takes in its border on hover. */
+@media (hover: hover) {
+  .result-item:hover .result-dome {
+    box-shadow:
+      inset 0 2px 1.5px rgba(255, 255, 255, 1),
+      inset 0 -3px 4px rgba(196, 169, 110, 0.28),
+      inset 0 0 0 1px rgba(196, 169, 110, 0.34),
+      0 14px 22px -12px rgba(26, 26, 26, 0.3),
+      0 2px 7px -3px rgba(26, 26, 26, 0.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .result-dome {
+    transition: none;
+  }
+}
+
 /* Reference-calibrated hero. Desktop coordinates are derived from the supplied
    1672x941 composition and the supplied 1024x1536 transparent phone render. */
 .soho-hero {
@@ -456,54 +779,85 @@
 }
 
 @media (max-width: 767px) {
+  /* Phones get the hero as a single screen: the phone render, the headline, the
+     paragraph and the badge all have to land inside one viewport, so the height
+     is svh-driven and the artwork is capped against svh as well as vw. */
   .soho-hero {
     display: flex;
-    min-height: 1140px;
+    min-height: 100svh;
     flex-direction: column;
     align-items: center;
-    padding: 68px 24px 0;
+    justify-content: flex-start;
+    padding: 56px 24px 28px;
   }
 
   .hero-copy {
     order: 2;
     width: min(100%, 430px);
-    padding: 0;
+    /* On top of the section gutter — the copy is the narrowest thing in the
+       hero and wants a visibly deeper inset than the artwork behind it. */
+    padding: 0 16px;
     text-align: center;
   }
 
   .hero-copy h1 {
-    font-size: clamp(50px, 14.5vw, 64px);
+    font-size: clamp(38px, 11.5vw, 52px);
   }
 
   .hero-copy p {
     /* Auto margins, not just text-align: the paragraph is narrower than its
        column, so the box itself has to be centred too. */
-    max-width: 390px;
-    margin: 22px auto 0;
+    max-width: 340px;
+    margin: 18px auto 0;
     font-size: 15px;
   }
 
   .hero-app-store {
-    margin-top: 26px;
+    margin-top: 22px;
   }
 
   .hero-phone-stage {
-    --hero-phone-w: min(158vw, 600px);
+    --hero-phone-w: min(135vw, 560px, 60svh);
     order: 1;
     width: var(--hero-phone-w);
     height: auto;
-    /* The art's mask hides its bottom ~31%, but the element still reserves that
-       space. Reclaim it (0.31 x 1.5 x width) so the headline sits just below
-       where the phone visually dissolves instead of after a tall black gap. */
-    margin-bottom: calc(var(--hero-phone-w) * -0.465 + 64px);
+    /* The render is a 2:3 canvas with the device inset inside it: ~17% of the
+       height is empty above the bezel, and the art's mask has fully dissolved
+       by 69%. Both margins claw that dead space back so the layout box tracks
+       the visible device rather than the canvas. */
+    margin-top: calc(var(--hero-phone-w) * -0.18);
+    margin-bottom: calc(var(--hero-phone-w) * -0.465 + 20px);
+    /* The device sits left of the canvas centre (visible span 27%–65%), so the
+       stage is nudged right by half that offset to centre what you actually see. */
+    transform: translateX(4%);
   }
 }
 
 @media (max-width: 420px) {
   .soho-hero {
-    min-height: 1060px;
-    padding-block-start: 60px;
+    padding-block: 52px 24px;
     padding-inline: 20px;
+  }
+}
+
+/* Short viewports (SE-class phones, or any phone with the browser chrome
+   expanded): trade type scale for vertical room so the badge stays on screen. */
+@media (max-width: 767px) and (max-height: 700px) {
+  .hero-copy h1 {
+    font-size: clamp(34px, 10vw, 44px);
+  }
+
+  .hero-copy p {
+    margin-top: 14px;
+    font-size: 14px;
+  }
+
+  .hero-app-store {
+    margin-top: 18px;
+  }
+
+  .hero-phone-stage {
+    --hero-phone-w: min(135vw, 520px, 56svh);
   }
 }
 

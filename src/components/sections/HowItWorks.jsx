@@ -114,11 +114,12 @@ export default function HowItWorks() {
         </p>
       </FadeInView>
 
-      {/* Mobile: snap scroll strip */}
+      {/* Mobile: snap scroll strip. relative z-10 keeps the bleeding row above
+          the .page-grid rules. */}
       <div
         ref={scrollRef}
         onScroll={handleScroll}
-        className="flex gap-5 overflow-x-auto snap-x snap-mandatory scrollbar-hide -mx-[8vw] px-[6vw] pb-6 lg:hidden"
+        className="relative z-10 flex gap-5 overflow-x-auto snap-x snap-mandatory scrollbar-hide -mx-[8vw] px-[6vw] pb-6 lg:hidden"
         style={{ WebkitOverflowScrolling: 'touch' }}
       >
         {steps.map((step) => (

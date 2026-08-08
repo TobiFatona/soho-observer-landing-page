@@ -44,40 +44,45 @@ function GlowAnchor({ href, onClick, className, children }) {
 const navLinks = [
   { label: 'Why use it', href: '#why' },
   { label: "What's Inside", href: '#features' },
-  { label: 'How It Works', href: '#how-it-works' },
   { label: 'Preview', href: '#preview' },
   { label: 'FAQ', href: '#faq' },
 ]
 
+/* The at-top state is always over the black hero, so its transparent colours are
+   the *dark* pill's colours at zero alpha. Framer interpolates every rgba channel,
+   not just alpha: starting from transparent cream (245,242,239,0) made the bar
+   pass through a pale grey wash on its way to (18,18,18,0.96) — that mid-fade
+   grey over black was the flash. Matching the channels keeps the fade purely in
+   alpha, so the bar simply materialises. */
 const AT_TOP_DESKTOP = {
   width: '100%',
   marginTop: 0,
   borderRadius: 0,
-  backgroundColor: 'rgba(245,242,239,0)',
-  borderColor: 'rgba(232,229,225,0)',
-  boxShadow: '0 0 0px rgba(0,0,0,0)',
+  backgroundColor: 'rgba(18,18,18,0)',
+  borderColor: 'rgba(255,255,255,0)',
+  boxShadow: '0 2px 20px rgba(0,0,0,0)',
   paddingTop: 18,
   paddingBottom: 14,
-  paddingLeft: 24,
-  paddingRight: 24,
+  paddingLeft: 40,
+  paddingRight: 40,
 }
 
 const AT_TOP_MOBILE = {
   width: '100%',
   marginTop: 0,
   borderRadius: 0,
-  backgroundColor: 'rgba(245,242,239,0)',
-  borderColor: 'rgba(232,229,225,0)',
-  boxShadow: '0 0 0px rgba(0,0,0,0)',
+  backgroundColor: 'rgba(18,18,18,0)',
+  borderColor: 'rgba(255,255,255,0)',
+  boxShadow: '0 2px 12px rgba(0,0,0,0)',
   paddingTop: 16,
   paddingBottom: 16,
-  paddingLeft: 24,
-  paddingRight: 24,
+  paddingLeft: 26,
+  paddingRight: 26,
 }
 
 // Cream pill — past the hero section
 const PILL = {
-  width: '76%',
+  width: '86%',
   marginTop: 8,
   borderRadius: 9999,
   backgroundColor: 'rgba(245,242,239,0.96)',
@@ -85,13 +90,13 @@ const PILL = {
   boxShadow: '0 2px 20px rgba(0,0,0,0.06)',
   paddingTop: 12,
   paddingBottom: 12,
-  paddingLeft: 20,
-  paddingRight: 20,
+  paddingLeft: 26,
+  paddingRight: 26,
 }
 
 // Dark pill — scrolled but still within the hero section
 const PILL_DARK = {
-  width: '76%',
+  width: '86%',
   marginTop: 8,
   borderRadius: 9999,
   backgroundColor: 'rgba(18,18,18,0.96)',
@@ -99,8 +104,8 @@ const PILL_DARK = {
   boxShadow: '0 2px 20px rgba(0,0,0,0.35)',
   paddingTop: 12,
   paddingBottom: 12,
-  paddingLeft: 20,
-  paddingRight: 20,
+  paddingLeft: 26,
+  paddingRight: 26,
 }
 
 // Cream mobile bar — past the hero section
@@ -131,8 +136,17 @@ const SCROLLED_MOBILE_DARK = {
   paddingRight: 24,
 }
 
+// Hysteresis band for the condense trigger: one threshold meant a trackpad
+// nudge around it could re-fire the 450ms animation over and over.
+const CONDENSE_ON = 56
+const CONDENSE_OFF = 24
+
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
+  // Seeded from the live scroll position: a reload part-way down the page used to
+  // paint the full-width bar for a frame and then animate into the pill.
+  const [scrolled, setScrolled] = useState(
+    () => typeof window !== 'undefined' && window.scrollY > CONDENSE_ON
+  )
   const [pastHero, setPastHero] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [isDesktop, setIsDesktop] = useState(
@@ -145,15 +159,39 @@ export default function Navbar() {
   )
 
   useEffect(() => {
-    const onScroll = () => {
+    // Colour theme switches when the viewport reaches the #why section. Measured
+    // once rather than per scroll event: reading offsetTop forces a synchronous
+    // layout, and doing that on every event is what made the bar stutter while
+    // it was mid-animation.
+    let heroBottom = window.innerHeight
+    let queued = false
+
+    const measure = () => {
       const why = document.getElementById('why')
-      // Colour theme switches when the viewport reaches the #why section
-      const heroBottom = why ? why.offsetTop - 60 : window.innerHeight
-      setScrolled(window.scrollY > 40)
-      setPastHero(window.scrollY >= heroBottom)
+      heroBottom = why ? why.offsetTop - 60 : window.innerHeight
     }
+
+    const update = () => {
+      queued = false
+      const y = window.scrollY
+      setScrolled(prev => (prev ? y > CONDENSE_OFF : y > CONDENSE_ON))
+      setPastHero(prev => (prev ? y >= heroBottom - 48 : y >= heroBottom))
+    }
+
+    const onScroll = () => {
+      if (queued) return
+      queued = true
+      requestAnimationFrame(update)
+    }
+
+    measure()
+    update()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    window.addEventListener('resize', measure, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', measure)
+    }
   }, [])
 
   useEffect(() => {
@@ -180,7 +218,7 @@ export default function Navbar() {
 
   const baseDesktopStyle = pillActive ? (pastHero ? PILL : PILL_DARK) : AT_TOP_DESKTOP
   const desktopStyle = compact
-    ? { ...baseDesktopStyle, width: pillActive ? '95%' : '94%', paddingLeft: pillActive ? 18 : 20, paddingRight: pillActive ? 18 : 20 }
+    ? { ...baseDesktopStyle, width: pillActive ? '95%' : '94%', paddingLeft: pillActive ? 22 : 30, paddingRight: pillActive ? 22 : 30 }
     : baseDesktopStyle
   const mobileStyle  = solidActive ? (pastHero ? SCROLLED_MOBILE : SCROLLED_MOBILE_DARK) : AT_TOP_MOBILE
 
@@ -194,7 +232,18 @@ export default function Navbar() {
           className="pointer-events-auto flex items-center justify-between w-full"
           style={{ border: '1px solid transparent' }}
           animate={isDesktop ? desktopStyle : mobileStyle}
-          transition={{ duration: 0.45, ease: EASE }}
+          /* Geometry eases over 450ms; the colour channels run at 300ms to stay in
+             step with the Tailwind `duration-300` colour transitions on the links,
+             logo and hamburger. When they ran at different speeds the theme swap
+             put parchment text on a half-lit cream bar for a beat, which read as
+             a flicker. */
+          transition={{
+            duration: 0.45,
+            ease: EASE,
+            backgroundColor: { duration: 0.3, ease: 'easeOut' },
+            borderColor: { duration: 0.3, ease: 'easeOut' },
+            boxShadow: { duration: 0.3, ease: 'easeOut' },
+          }}
         >
           <a
             href="#top"

@@ -147,7 +147,8 @@ export default function FAQ() {
         <aside className="mb-8 lg:mb-0 flex-shrink-0 lg:w-44">
 
           {/* Mobile: horizontal pill tabs */}
-          <div className="lg:hidden -mx-[8vw] px-[8vw] overflow-x-auto scrollbar-hide flex gap-2.5 pb-1">
+          {/* relative z-10 keeps the bleeding row above the .page-grid rules */}
+          <div className="relative z-10 lg:hidden -mx-[8vw] px-[8vw] overflow-x-auto scrollbar-hide flex gap-2.5 pb-1">
             {categories.map((cat, i) => (
               <button
                 key={cat.label}
